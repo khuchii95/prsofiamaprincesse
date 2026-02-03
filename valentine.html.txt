@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sofia 💘</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .box {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        position: relative;
+    }
+
+    h1 {
+        margin-bottom: 25px;
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 20px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    #yes {
+        background: #ff3366;
+        color: white;
+        margin-right: 15px;
+    }
+
+    #no {
+        background: #aaa;
+        color: white;
+        position: absolute;
+    }
+
+    .celebration {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle, #ff3366, #ff9a9e);
+        color: white;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .firework {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        animation: boom 1.2s ease-out forwards;
+    }
+
+    @keyframes boom {
+        from { transform: scale(1); opacity: 1; }
+        to { transform: scale(6); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box" id="question">
+    <h1>💖 Sofia, veux-tu être ma Valentine ? 💖</h1>
+    <button id="yes">OUI 😍</button>
+    <button id="no">NON 🙄</button>
+</div>
+
+<div class="celebration" id="party">
+    <h1>🎉 SOFIA A DIT OUI 🎉</h1>
+    <h2>Je t’aime fort 💕</h2>
+</div>
+
+<!-- Musique -->
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/26/audio_79e9c8c5b3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const no = document.getElementById("no");
+    const yes = document.getElementById("yes");
+    const question = document.getElementById("question");
+    const party = document.getElementById("party");
+    const music = document.getElementById("music");
+
+    // Position initiale du NON
+    no.style.left = "55%";
+    no.style.top = "60%";
+
+    no.addEventListener("mouseenter", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 60);
+
+        no.style.left = x + "px";
+        no.style.top = y + "px";
+
+        // OUI grossit à chaque tentative
+        const current = yes.style.transform.match(/scale\(([^)]+)\)/);
+        let scale = current ? parseFloat(current[1]) : 1;
+        scale += 0.15;
+        yes.style.transform = `scale(${scale})`;
+    });
+
+    yes.addEventListener("click", () => {
+        question.style.display = "none";
+        party.style.display = "flex";
+        music.play();
+
+        setInterval(() => {
+            const f = document.createElement("div");
+            f.className = "firework";
+            f.style.left = Math.random() * 100 + "vw";
+            f.style.top = Math.random() * 100 + "vh";
+            f.style.background = `hsl(${Math.random()*360},100%,60%)`;
+            document.body.appendChild(f);
+            setTimeout(() => f.remove(), 1200);
+        }, 120);
+    });
+</script>
+
+</body>
+</html>
